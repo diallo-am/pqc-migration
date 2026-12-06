@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""cbom_scan.py v0.2 : détecteur crypto statique avec niveaux de confiance -> CycloneDX 1.6 CBOM.
+"""cbom_scan.py v0.3 : détecteur crypto statique, ELF-aware, avec niveaux de confiance -> CycloneDX 1.6 CBOM.
 Usage : python cbom/cbom_scan.py <fichier|dossier> -o cbom.json [--min-confidence low|medium|high]
-Astuce : scanne le .elf de l'ESP32 (symboles conservés), pas le .bin."""
+Règles de confiance :
+  high   = source structurée (table de symboles ELF, OID dans un fichier DER, clé PEM)
+  medium = chaîne libre dans un binaire (peut être une simple constante)
+  low    = fichier texte, ou OID court dans un binaire non DER """
 import argparse
 import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+
+from elftools.common.exceptions import ELFError
+from elftools.elf.elffile import ELFFile
+from elftools.elf.sections import SymbolTableSection
 
 LOW, MED, HIGH = 1, 2, 3
 LEVELS = {"low": LOW, "medium": MED, "high": HIGH}
@@ -39,12 +46,6 @@ PATTERNS = [
     (re.compile(rb"\blms_\w+|wc_Lms\w*|\bhss_\w+", I), "LMS"),
     (re.compile(rb"xmss\w*", I), "XMSS"),
 ]
-# Noms d'algorithmes « nus » : simple mention, pas un symbole d'API
-BARE = {
-    b"ed25519", b"x25519", b"curve25519", b"ml-kem", b"ml_kem", b"mlkem",
-    b"ml-dsa", b"ml_dsa", b"mldsa", b"kyber", b"dilithium", b"sphincs",
-    b"xmss", b"slh-dsa", b"slh_dsa", b"slhdsa",
-}
 
 # OID DER complets (tag 06 + longueur + valeur) -> (famille, paramètre)
 H = bytes.fromhex
@@ -63,17 +64,22 @@ OIDS = {
 DER_SUFFIXES = {".der", ".crt", ".cer", ".p7b", ".p12"}
 PEM_PRIV = re.compile(rb"-----BEGIN (RSA |EC |ENCRYPTED |)PRIVATE KEY-----")
 MAX_SIZE = 64 * 1024 * 1024
-MAX_MATCHES = 5000
 
 
-def _symbol_conf(data: bytes, m, text: bool) -> int:
-    if text:
-        return LOW
-    if m.group().lower() in BARE:
-        return MED
-    s, e = m.span()
-    delimited = s > 0 and data[s - 1] == 0 and e < len(data) and data[e] == 0
-    return HIGH if delimited else MED
+def elf_symbols(path: Path):
+    """Retourne (définis, importés) : ensembles de noms de symboles (bytes), .symtab et .dynsym."""
+    defined, undefined = set(), set()
+    with open(path, "rb") as fh:
+        elf = ELFFile(fh)
+        for sec in elf.iter_sections():
+            if not isinstance(sec, SymbolTableSection):
+                continue
+            for sym in sec.iter_symbols():
+                if not sym.name:
+                    continue
+                target = undefined if sym["st_shndx"] == "SHN_UNDEF" else defined
+                target.add(sym.name.encode("utf-8", "replace"))
+    return defined, undefined
 
 
 def _oid_conf(path: Path, oid: bytes, text: bool) -> int:
@@ -98,14 +104,26 @@ def scan_file(path: Path, found: dict, pems: dict):
     except OSError:
         return
     text = b"\x00" not in data[:4096]
+
+    # 1) Tables de symboles ELF : source structurée -> high
+    if data[:4] == b"\x7fELF":
+        try:
+            defined, undefined = elf_symbols(path)
+        except (ELFError, OSError, ValueError, KeyError):
+            defined, undefined = set(), set()
+        for names, method in ((defined, "elf-symbole-défini"), (undefined, "elf-symbole-importé")):
+            blob = b"\x00".join(sorted(names))
+            for rx, algo in PATTERNS:
+                if rx.search(blob):
+                    _record(found, (algo, None), method, path, HIGH)
+
+    # 2) Chaînes libres : jamais plus que medium (peut être une simple constante)
+    str_conf = LOW if text else MED
     for rx, algo in PATTERNS:
-        best = 0
-        for i, m in enumerate(rx.finditer(data)):
-            best = max(best, _symbol_conf(data, m, text))
-            if best == HIGH or i >= MAX_MATCHES:
-                break
-        if best:
-            _record(found, (algo, None), "symbole/chaîne", path, best)
+        if rx.search(data):
+            _record(found, (algo, None), "symbole/chaîne", path, str_conf)
+
+    # 3) OID DER et clés privées PEM
     for oid, key in OIDS.items():
         if oid in data:
             _record(found, key, "oid-der", path, _oid_conf(path, oid, text))
@@ -123,6 +141,11 @@ def component(key, entry):
     if vuln:
         ap["nistQuantumSecurityLevel"] = 0
     methods = entry["methods"]
+    role = []
+    if "elf-symbole-défini" in methods:
+        role.append("capability")
+    if "elf-symbole-importé" in methods:
+        role.append("usage")
     locs = sorted({p for s in methods.values() for p in s})[:20]
     return {
         "type": "cryptographic-asset",
@@ -133,6 +156,7 @@ def component(key, entry):
             {"name": "pqc:quantum-vulnerable", "value": str(vuln).lower()},
             {"name": "scanner:methods", "value": ",".join(sorted(methods))},
             {"name": "scanner:confidence", "value": LABELS[entry["conf"]]},
+            {"name": "scanner:role", "value": ",".join(role) or "unknown"},
         ],
         "evidence": {"occurrences": [{"location": p} for p in locs]},
     }
@@ -171,7 +195,7 @@ def main():
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.2"}]},
+            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.3"}]},
         },
         "components": comps,
     }
