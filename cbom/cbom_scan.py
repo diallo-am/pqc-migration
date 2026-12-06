@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""cbom_scan.py : détecteur crypto statique -> CycloneDX 1.6 CBOM.
-Usage : python cbom_scan.py <fichier|dossier> -o cbom.json """
-import argparse, json, re
+"""cbom_scan.py v0.2 : détecteur crypto statique avec niveaux de confiance -> CycloneDX 1.6 CBOM.
+Usage : python cbom/cbom_scan.py <fichier|dossier> -o cbom.json [--min-confidence low|medium|high]
+Astuce : scanne le .elf de l'ESP32 (symboles conservés), pas le .bin."""
+import argparse
+import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+
+LOW, MED, HIGH = 1, 2, 3
+LEVELS = {"low": LOW, "medium": MED, "high": HIGH}
+LABELS = {v: k for k, v in LEVELS.items()}
 
 # famille: (primitive, fonctions, vulnérable_quantique)
 ALGOS = {
@@ -32,6 +39,12 @@ PATTERNS = [
     (re.compile(rb"\blms_\w+|wc_Lms\w*|\bhss_\w+", I), "LMS"),
     (re.compile(rb"xmss\w*", I), "XMSS"),
 ]
+# Noms d'algorithmes « nus » : simple mention, pas un symbole d'API
+BARE = {
+    b"ed25519", b"x25519", b"curve25519", b"ml-kem", b"ml_kem", b"mlkem",
+    b"ml-dsa", b"ml_dsa", b"mldsa", b"kyber", b"dilithium", b"sphincs",
+    b"xmss", b"slh-dsa", b"slh_dsa", b"slhdsa",
+}
 
 # OID DER complets (tag 06 + longueur + valeur) -> (famille, paramètre)
 H = bytes.fromhex
@@ -47,8 +60,34 @@ OIDS = {
     H("0609608648016503040312"): ("ML-DSA", "65"),
     H("0609608648016503040313"): ("ML-DSA", "87"),
 }
+DER_SUFFIXES = {".der", ".crt", ".cer", ".p7b", ".p12"}
 PEM_PRIV = re.compile(rb"-----BEGIN (RSA |EC |ENCRYPTED |)PRIVATE KEY-----")
 MAX_SIZE = 64 * 1024 * 1024
+MAX_MATCHES = 5000
+
+
+def _symbol_conf(data: bytes, m, text: bool) -> int:
+    if text:
+        return LOW
+    if m.group().lower() in BARE:
+        return MED
+    s, e = m.span()
+    delimited = s > 0 and data[s - 1] == 0 and e < len(data) and data[e] == 0
+    return HIGH if delimited else MED
+
+
+def _oid_conf(path: Path, oid: bytes, text: bool) -> int:
+    if path.suffix.lower() in DER_SUFFIXES:
+        return HIGH
+    if text:
+        return LOW
+    return LOW if len(oid) <= 5 else MED
+
+
+def _record(found: dict, key, method: str, path: Path, conf: int):
+    entry = found.setdefault(key, {"methods": {}, "conf": 0})
+    entry["methods"].setdefault(method, set()).add(str(path))
+    entry["conf"] = max(entry["conf"], conf)
 
 
 def scan_file(path: Path, found: dict, pems: dict):
@@ -58,17 +97,23 @@ def scan_file(path: Path, found: dict, pems: dict):
         data = path.read_bytes()
     except OSError:
         return
+    text = b"\x00" not in data[:4096]
     for rx, algo in PATTERNS:
-        if rx.search(data):
-            found.setdefault((algo, None), {})["symbole/chaîne"] = found.get((algo, None), {}).get("symbole/chaîne", set()) | {str(path)}
+        best = 0
+        for i, m in enumerate(rx.finditer(data)):
+            best = max(best, _symbol_conf(data, m, text))
+            if best == HIGH or i >= MAX_MATCHES:
+                break
+        if best:
+            _record(found, (algo, None), "symbole/chaîne", path, best)
     for oid, key in OIDS.items():
         if oid in data:
-            found.setdefault(key, {})["oid-der"] = found.get(key, {}).get("oid-der", set()) | {str(path)}
+            _record(found, key, "oid-der", path, _oid_conf(path, oid, text))
     if PEM_PRIV.search(data):
         pems.setdefault("private-key", set()).add(str(path))
 
 
-def component(key, methods):
+def component(key, entry):
     algo, param = key
     prim, funcs, vuln = ALGOS[algo]
     name = f"{algo}-{param}" if param else algo
@@ -77,6 +122,7 @@ def component(key, methods):
         ap["parameterSetIdentifier"] = param
     if vuln:
         ap["nistQuantumSecurityLevel"] = 0
+    methods = entry["methods"]
     locs = sorted({p for s in methods.values() for p in s})[:20]
     return {
         "type": "cryptographic-asset",
@@ -86,6 +132,7 @@ def component(key, methods):
         "properties": [
             {"name": "pqc:quantum-vulnerable", "value": str(vuln).lower()},
             {"name": "scanner:methods", "value": ",".join(sorted(methods))},
+            {"name": "scanner:confidence", "value": LABELS[entry["conf"]]},
         ],
         "evidence": {"occurrences": [{"location": p} for p in locs]},
     }
@@ -95,6 +142,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
     ap.add_argument("-o", "--output", default="cbom.json")
+    ap.add_argument("--min-confidence", choices=list(LEVELS), default="low",
+                    help="ne garde que les détections de ce niveau ou plus (défaut : low = tout)")
     args = ap.parse_args()
 
     root = Path(args.target)
@@ -103,7 +152,9 @@ def main():
     for f in files:
         scan_file(f, found, pems)
 
-    comps = [component(k, m) for k, m in sorted(found.items(), key=lambda kv: str(kv[0]))]
+    threshold = LEVELS[args.min_confidence]
+    kept = {k: e for k, e in found.items() if e["conf"] >= threshold}
+    comps = [component(k, e) for k, e in sorted(kept.items(), key=lambda kv: str(kv[0]))]
     for kind, paths in pems.items():
         comps.append({
             "type": "cryptographic-asset",
@@ -111,7 +162,8 @@ def main():
             "name": "clé privée PEM embarquée",
             "cryptoProperties": {"assetType": "related-crypto-material",
                                  "relatedCryptoMaterialProperties": {"type": "private-key"}},
-            "properties": [{"name": "scanner:severity", "value": "high"}],
+            "properties": [{"name": "scanner:severity", "value": "high"},
+                           {"name": "scanner:confidence", "value": "high"}],
             "evidence": {"occurrences": [{"location": p} for p in sorted(paths)[:20]]},
         })
 
@@ -119,12 +171,14 @@ def main():
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.1"}]},
+            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.2"}]},
         },
         "components": comps,
     }
     Path(args.output).write_text(json.dumps(bom, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(files)} fichiers analysés, {len(comps)} actifs crypto -> {args.output}")
+    dropped = len(found) - len(kept)
+    print(f"{len(files)} fichiers analysés, {len(comps)} actifs crypto -> {args.output}"
+          + (f" ({dropped} écartés sous le seuil {args.min_confidence})" if dropped else ""))
 
 
 if __name__ == "__main__":
