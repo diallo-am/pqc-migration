@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# images et artefacts de build volumineux
+buildroot/
+*.img
+*.elf
+*.bin
+# secrets
+*.pem
+*.key
+.env
