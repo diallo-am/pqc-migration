@@ -11,3 +11,7 @@ buildroot/
 *.pem
 *.key
 .env
+pki/
+*.csr
+*.srl
+*.crt

@@ -1,0 +1,25 @@
+scenario:
+  now: 2026
+  z_year: 2035          # horizon d'attaque quantique : paramètre de scénario
+assets:
+  - name: Signature du firmware (OTA)
+    uses: [RSA]
+    function: authentication
+    shelf_life_years: 15     # durée de service de l'équipement
+    migration_years: 2
+    exposure: network
+    rt_constrained: false
+  - name: Session TLS télémétrie (MQTT)
+    uses: [RSA, ECDH, X25519]
+    function: confidentiality
+    shelf_life_years: 8
+    migration_years: 1
+    exposure: network
+    rt_constrained: true
+  - name: Authentification SSH d'administration
+    uses: [Ed25519, RSA]
+    function: authentication
+    shelf_life_years: 3
+    migration_years: 1
+    exposure: local
+    rt_constrained: false

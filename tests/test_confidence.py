@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cbom"))
 from cbom_scan import scan_file, LOW, MED, HIGH  # noqa: E402
-from cbom_scan import introspect_openssl
+from cbom_scan import introspect_openssl, probe_tls
 needs_gcc = pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc absent")
 
 
@@ -101,3 +101,29 @@ def test_openssl_introspection_marks_capability(tmp_path):
     assert "openssl-introspection" in found[("Ed25519", None)]["methods"]
     assert ("ML-KEM", None) in found
     assert ("RSA", None) not in found
+
+def test_tls_probe_records_usage(tmp_path):
+    fake = tmp_path / "fake-openssl"
+    fake.write_text(
+        "#!/bin/sh\n"
+        "echo 'Certificate chain'\n"
+        "echo '   a:PKEY: rsaEncryption, 3072 (bit); sigalg: RSA-SHA256'\n"
+        "echo 'Protocol: TLSv1.3'\n"
+        "echo 'Negotiated TLS1.3 group: X25519MLKEM768'\n"
+    )
+    fake.chmod(0o755)
+    found = {}
+    info = probe_tls(found, "127.0.0.1:1", str(fake))
+    assert info["ok"] and info["group"] == "X25519MLKEM768"
+    assert found[("RSA", None)]["conf"] == HIGH and "tls-probe" in found[("RSA", None)]["methods"]
+    assert ("X25519", None) in found and ("ML-KEM", "768") in found
+
+
+def test_tls_probe_failure_records_nothing(tmp_path):
+    fake = tmp_path / "fake-openssl"
+    fake.write_text("#!/bin/sh\necho 'alert handshake failure'\n")
+    fake.chmod(0o755)
+    found = {}
+    info = probe_tls(found, "127.0.0.1:1", str(fake))
+    assert not info["ok"] and not found
+

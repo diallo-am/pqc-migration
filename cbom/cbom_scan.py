@@ -131,6 +131,62 @@ def introspect_openssl(found: dict, binary: str = "openssl") -> int:
                 hits += 1
     return hits
 
+def _family_from_pkey(name: str):
+    n = name.lower()
+    if "rsa" in n:
+        return "RSA"
+    if "ed25519" in n:
+        return "Ed25519"
+    if "ml-dsa" in n or "mldsa" in n:
+        return "ML-DSA"
+    if "ec" in n:
+        return "ECDSA"
+    return None
+
+
+def probe_tls(found: dict, target: str, openssl_bin: str = "openssl",
+              cafile: str = None, groups: str = None) -> dict:
+    """Sonde active HOTE:PORT via 'openssl s_client'. Enregistre ce qui est négocié (rôle usage)."""
+    cmd = [openssl_bin, "s_client", "-connect", target]
+    if cafile:
+        cmd += ["-CAfile", cafile]
+    if groups:
+        cmd += ["-groups", groups]
+    try:
+        r = subprocess.run(cmd, input="", capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return {"target": target, "ok": False, "error": str(e)}
+    out = r.stdout + r.stderr
+    pk = re.search(r"a:PKEY:\s*([\w.-]+),\s*(\d+)\s*\(bit\)", out)
+    if not pk:
+        why = re.search(r"(alert [a-z ]+|no shared \w+|handshake failure|connect:errno=\d+|Connection refused)",
+                        out, re.I)
+        return {"target": target, "ok": False,
+                "error": why.group(1).strip() if why else "handshake sans certificat exploitable"}
+    where = f"tls://{target}"
+    info = {"target": target, "ok": True, "cert_key": f"{pk.group(1)} {pk.group(2)} bits"}
+    proto = re.search(r"Protocol\s*:\s*(TLSv[\d.]+)", out) or re.search(r"New,\s*(TLSv[\d.]+)", out)
+    cipher = re.search(r"Cipher\s*:\s*(\S+)", out) or re.search(r"Cipher is\s+(\S+)", out)
+    info["protocol"] = proto.group(1) if proto else "?"
+    info["cipher"] = cipher.group(1) if cipher else "?"
+
+    fam = _family_from_pkey(pk.group(1))
+    if fam:
+        _record(found, (fam, None), "tls-probe", where, HIGH)
+    grp = re.search(r"(?:Negotiated TLS1\.3 group|Server Temp Key|Peer Temp Key)\s*:\s*([^,\s]+)", out, re.I)
+    if grp:
+        g = grp.group(1)
+        gl = g.lower()
+        info["group"] = g
+        if "x25519" in gl:
+            _record(found, ("X25519", None), "tls-probe", where, HIGH)
+        m = re.search(r"mlkem[-_]?(\d+)", g, re.I)
+        if m:
+            _record(found, ("ML-KEM", m.group(1)), "tls-probe", where, HIGH)
+        elif re.search(r"secp|prime256|p-?\d{3}", gl):
+            _record(found, ("ECDH", None), "tls-probe", where, HIGH)
+    return info
+
 def scan_file(path: Path, found: dict, pems: dict):
     try:
         if path.stat().st_size > MAX_SIZE:
@@ -179,7 +235,7 @@ def component(key, entry):
     role = []
     if "elf-symbole-défini" in methods or "openssl-introspection" in methods:
         role.append("capability")
-    if "elf-symbole-importé" in methods:
+    if "elf-symbole-importé" in methods or "tls-probe" in methods:
         role.append("usage")
     locs = sorted({p for s in methods.values() for p in s})[:20]
     return {
@@ -199,7 +255,11 @@ def component(key, entry):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("target")
+    ap.add_argument("target", nargs="?")
+    ap.add_argument("--probe", action="append", default=[], metavar="HOTE:PORT",
+                    help="sonde TLS active (répétable)")
+    ap.add_argument("--probe-ca", default=None, help="CA pour vérifier le certificat")
+    ap.add_argument("--probe-groups", default=None, help="force -groups (ex. X25519MLKEM768)")
     ap.add_argument("-o", "--output", default="cbom.json")
     ap.add_argument("--min-confidence", choices=list(LEVELS), default="low",
                     help="ne garde que les détections de ce niveau ou plus (défaut : low = tout)")
@@ -208,12 +268,17 @@ def main():
     ap.add_argument("--openssl-bin", default="openssl", help="binaire openssl à interroger")
     args = ap.parse_args()
 
-    root = Path(args.target)
-    files = [root] if root.is_file() else [p for p in root.rglob("*") if p.is_file() and not p.is_symlink()]
+    root = Path(args.target) if args.target else None
+    if root is None:
+        files = []
+    else:
+        files = [root] if root.is_file() else [p for p in root.rglob("*") if p.is_file() and not p.is_symlink()]
     found, pems = {}, {}
     for f in files:
         scan_file(f, found, pems)
 
+    for tgt in args.probe:
+        print("sonde TLS :", probe_tls(found, tgt, args.openssl_bin, args.probe_ca, args.probe_groups))
     if args.introspect_openssl:
         n = introspect_openssl(found, args.openssl_bin)
         print(f"introspection OpenSSL : {n} familles trouvées")
