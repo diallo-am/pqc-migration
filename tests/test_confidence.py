@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cbom"))
 from cbom_scan import scan_file, LOW, MED, HIGH  # noqa: E402
-
+from cbom_scan import introspect_openssl
 needs_gcc = pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc absent")
 
 
@@ -85,3 +85,19 @@ def test_string_constant_in_elf_is_capped_at_medium(tmp_path):
     e = found[("RSA", None)]
     assert e["conf"] == MED
     assert not {"elf-symbole-défini", "elf-symbole-importé"} & set(e["methods"])
+
+def test_openssl_introspection_marks_capability(tmp_path):
+    fake = tmp_path / "fake-openssl"
+    fake.write_text(
+        "#!/bin/sh\n"
+        'if [ "$2" = "-signature-algorithms" ]; then echo "  { 1.3.101.112, ED25519 } @ default"; fi\n'
+        'if [ "$2" = "-kem-algorithms" ]; then echo "  { ML-KEM-768 } @ default"; fi\n'
+    )
+    fake.chmod(0o755)
+    found = {}
+    n = introspect_openssl(found, str(fake))
+    assert n == 2
+    assert found[("Ed25519", None)]["conf"] == HIGH
+    assert "openssl-introspection" in found[("Ed25519", None)]["methods"]
+    assert ("ML-KEM", None) in found
+    assert ("RSA", None) not in found

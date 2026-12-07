@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cbom_scan.py v0.3 : détecteur crypto statique, ELF-aware, avec niveaux de confiance -> CycloneDX 1.6 CBOM.
+"""cbom_scan.py v0.4 : détecteur crypto statique, ELF-aware, avec niveaux de confiance -> CycloneDX 1.6 CBOM.
 Usage : python cbom/cbom_scan.py <fichier|dossier> -o cbom.json [--min-confidence low|medium|high]
 Règles de confiance :
   high   = source structurée (table de symboles ELF, OID dans un fichier DER, clé PEM)
@@ -8,6 +8,7 @@ Règles de confiance :
 import argparse
 import json
 import re
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,6 +66,23 @@ DER_SUFFIXES = {".der", ".crt", ".cer", ".p7b", ".p12"}
 PEM_PRIV = re.compile(rb"-----BEGIN (RSA |EC |ENCRYPTED |)PRIVATE KEY-----")
 MAX_SIZE = 64 * 1024 * 1024
 
+OPENSSL_QUERIES = {
+    "-signature-algorithms": {
+        "RSA": r"\brsa\b|rsaencryption|rsa-pss",
+        "ECDSA": r"ecdsa",
+        "Ed25519": r"ed25519",
+        "ML-DSA": r"ml-?dsa|dilithium",
+        "SLH-DSA": r"slh-?dsa|sphincs",
+    },
+    "-key-exchange-algorithms": {
+        "ECDH": r"\becdh\b",
+        "X25519": r"x25519",
+        "ML-KEM": r"ml-?kem|kyber",
+    },
+    "-kem-algorithms": {
+        "ML-KEM": r"ml-?kem|kyber",
+    },
+}
 
 def elf_symbols(path: Path):
     """Retourne (définis, importés) : ensembles de noms de symboles (bytes), .symtab et .dynsym."""
@@ -95,6 +113,23 @@ def _record(found: dict, key, method: str, path: Path, conf: int):
     entry["methods"].setdefault(method, set()).add(str(path))
     entry["conf"] = max(entry["conf"], conf)
 
+
+def introspect_openssl(found: dict, binary: str = "openssl") -> int:
+    """Interroge un binaire openssl 3.x : capacités réellement disponibles (providers inclus).
+    Retourne le nombre de familles trouvées."""
+    hits = 0
+    for flag, families in OPENSSL_QUERIES.items():
+        try:
+            r = subprocess.run([binary, "list", flag], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if r.returncode != 0:
+            continue
+        for algo, rx in families.items():
+            if re.search(rx, r.stdout, re.I):
+                _record(found, (algo, None), "openssl-introspection", f"{binary} list {flag}", HIGH)
+                hits += 1
+    return hits
 
 def scan_file(path: Path, found: dict, pems: dict):
     try:
@@ -142,7 +177,7 @@ def component(key, entry):
         ap["nistQuantumSecurityLevel"] = 0
     methods = entry["methods"]
     role = []
-    if "elf-symbole-défini" in methods:
+    if "elf-symbole-défini" in methods or "openssl-introspection" in methods:
         role.append("capability")
     if "elf-symbole-importé" in methods:
         role.append("usage")
@@ -168,6 +203,9 @@ def main():
     ap.add_argument("-o", "--output", default="cbom.json")
     ap.add_argument("--min-confidence", choices=list(LEVELS), default="low",
                     help="ne garde que les détections de ce niveau ou plus (défaut : low = tout)")
+    ap.add_argument("--introspect-openssl", action="store_true",
+                    help="interroge aussi 'openssl list' (capacités des providers)")
+    ap.add_argument("--openssl-bin", default="openssl", help="binaire openssl à interroger")
     args = ap.parse_args()
 
     root = Path(args.target)
@@ -176,7 +214,11 @@ def main():
     for f in files:
         scan_file(f, found, pems)
 
+    if args.introspect_openssl:
+        n = introspect_openssl(found, args.openssl_bin)
+        print(f"introspection OpenSSL : {n} familles trouvées")
     threshold = LEVELS[args.min_confidence]
+
     kept = {k: e for k, e in found.items() if e["conf"] >= threshold}
     comps = [component(k, e) for k, e in sorted(kept.items(), key=lambda kv: str(kv[0]))]
     for kind, paths in pems.items():
@@ -195,7 +237,7 @@ def main():
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.3"}]},
+            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.4"}]},
         },
         "components": comps,
     }

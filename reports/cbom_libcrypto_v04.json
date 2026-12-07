@@ -1,0 +1,237 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T00:04:44.499714+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cbom_scan",
+          "version": "0.3"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,openssl-introspection,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"
+          },
+          {
+            "location": "openssl list -key-exchange-algorithms"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,openssl-introspection,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"
+          },
+          {
+            "location": "openssl list -signature-algorithms"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "oid-der,openssl-introspection,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"
+          },
+          {
+            "location": "openssl list -signature-algorithms"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,openssl-introspection,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"
+          },
+          {
+            "location": "openssl list -signature-algorithms"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "openssl-introspection,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"
+          },
+          {
+            "location": "openssl list -key-exchange-algorithms"
+          }
+        ]
+      }
+    }
+  ]
+}
