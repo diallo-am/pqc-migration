@@ -27,10 +27,7 @@ def assess(asset, fams, horizon):
     missing = [f for f in asset["uses"] if f not in fams]
     if not vulnerable:
         return None, gap, vulnerable, missing
-    tier = 2 if gap > 5 else 1 if gap > 0 else 0
-    # confidentialité exposée au réseau : "harvest now, decrypt later" -> un niveau de plus
-    if asset["function"] == "confidentiality" and asset.get("exposure") == "network":
-        tier = min(2, tier + 1)
+    tier = 2 if gap > 5 else 1 if gap >= 0 else 0
     return TIERS[tier], gap, vulnerable, missing
 
 
@@ -53,6 +50,8 @@ def main():
         notes = []
         if a.get("rt_constrained"):
             notes.append("contrainte RT : mesurer l'impact avant migration")
+        if a["function"] == "confidentiality" and a.get("exposure") == "network" and vuln:
+            notes.append("exposé à la collecte (harvest now, decrypt later)")
         if missing:
             notes.append("non détecté dans le CBOM : " + ", ".join(missing))
         rows.append((tier or "hors périmètre (aucune primitive vulnérable)", gap, a, vuln, notes))

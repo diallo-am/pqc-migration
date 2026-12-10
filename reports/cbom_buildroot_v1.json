@@ -1,0 +1,335 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T02:50:37.095081+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cbom_scan",
+          "version": "0.5"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,elf-symbole-importé,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability,usage"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedcrypto.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedtls.so.3.6.7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedcrypto.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedtls.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/sbin/dropbear"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "scanner:role",
+          "value": "unknown"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedtls.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/sbin/dropbear"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/lms",
+      "name": "LMS",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "scanner:role",
+          "value": "unknown"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedcrypto.so.3.6.7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "scanner:role",
+          "value": "unknown"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/lib/modules/6.18.7/modules.builtin"
+          },
+          {
+            "location": "buildroot/output/target/lib/modules/6.18.7/modules.builtin.modinfo"
+          },
+          {
+            "location": "buildroot/output/target/usr/sbin/dropbear"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedcrypto.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedtls.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/sbin/dropbear"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "scanner:role",
+          "value": "unknown"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "buildroot/output/target/bin/busybox"
+          },
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedcrypto.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/lib/libmbedtls.so.3.6.7"
+          },
+          {
+            "location": "buildroot/output/target/usr/sbin/dropbear"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+Welcome to Buildroot
+buildroot login: root
+# uname -a
+Linux buildroot 6.18.7 #1 SMP Tue Dec  8 00:50:17 UTC 2026 aarch64 GNU/Linux
+# cat /etc/os-release
+NAME=Buildroot
+VERSION=2026.11-276-gdfd57d4502
+ID=buildroot
+VERSION_ID=2027.02-git
+PRETTY_NAME="Buildroot 2027.02-git"
+# cat /proc/cpuinfo
+processor       : 0
+BogoMIPS        : 125.00
+Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer : 0x41
+CPU architecture: 8
+CPU variant     : 0x0
+CPU part        : 0xd03
+CPU revision    : 4
+
+# cat /proc/version
+Linux version 6.18.7 (ubuntu@vm-st-a1) (aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2026.11-276-gdfd57d4502) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #1 SMP Tue Dec  8 00:50:17 UTC 2026
+# uptime
+ 01:53:15 up 1 min,  load average: 0.00, 0.00, 0.00
+# free -m
+              total        used        free      shared  buff/cache   available
+Mem:            112          10          97           0           4          98
+Swap:             0           0           0
+# df -h
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                51.1M      7.2M     39.7M  15% /
+devtmpfs                 55.4M         0     55.4M   0% /dev
+tmpfs                    56.0M         0     56.0M   0% /dev/shm
+tmpfs                    56.0M     16.0K     56.0M   0% /tmp
+tmpfs                    56.0M     32.0K     56.0M   0% /run
+# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: dummy0: <BROADCAST,NOARP> mtu 1500 qdisc noop qlen 1000
+    link/ether c2:d9:48:97:b9:5b brd ff:ff:ff:ff:ff:ff
+3: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fec0::5054:ff:fe12:3456/64 scope site dynamic flags 100
+       valid_lft 86306sec preferred_lft 14306sec
+    inet6 fe80::5054:ff:fe12:3456/64 scope link
+       valid_lft forever preferred_lft forever
+4: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+# busybox --list
+[
+[[
+addgroup
+adduser
+ar
+arch
+arp
+arping
+ascii
+ash
+awk
+base32
+base64
+basename
+bc
+blkid
+bunzip2
+bzcat
+cat
+chattr
+chgrp
+chmod
+chown
+chroot
+chrt
+chvt
+cksum
+clear
+cmp
+cp
+cpio
+crc32
+crond
+crontab
+cut
+date
+dc
+dd
+deallocvt
+delgroup
+deluser
+devmem
+df
+diff
+dirname
+dmesg
+dnsd
+dnsdomainname
+dos2unix
+du
+dumpkmap
+echo
+egrep
+eject
+env
+ether-wake
+expr
+factor
+fallocate
+false
+fbset
+fdflush
+fdformat
+fdisk
+fgrep
+find
+flock
+fold
+free
+freeramdisk
+fsck
+fsfreeze
+fstrim
+fuser
+getfattr
+getopt
+getty
+grep
+gunzip
+gzip
+halt
+hdparm
+head
+hexdump
+hexedit
+hostid
+hostname
+hwclock
+i2cdetect
+i2cdump
+i2cget
+i2cset
+i2ctransfer
+id
+ifconfig
+ifdown
+ifup
+inetd
+init
+insmod
+install
+ip
+ipaddr
+ipcrm
+ipcs
+iplink
+ipneigh
+iproute
+iprule
+iptunnel
+kill
+killall
+killall5
+klogd
+last
+less
+link
+linux32
+linux64
+linuxrc
+ln
+loadfont
+loadkmap
+logger
+login
+logname
+losetup
+ls
+lsattr
+lsblk
+lsmod
+lsof
+lspci
+lsscsi
+lsusb
+lzcat
+lzma
+lzopcat
+makedevs
+md5sum
+mdev
+mesg
+microcom
+mim
+mkdir
+mkdosfs
+mke2fs
+mkfifo
+mknod
+mkpasswd
+mkswap
+mktemp
+modprobe
+more
+mount
+mountpoint
+mt
+mv
+nameif
+netstat
+nice
+nl
+nohup
+nologin
+nproc
+nslookup
+nuke
+od
+openvt
+partprobe
+passwd
+paste
+patch
+pidof
+ping
+pipe_progress
+pivot_root
+poweroff
+printenv
+printf
+ps
+pwd
+rdate
+readlink
+readprofile
+realpath
+reboot
+renice
+reset
+resize
+resume
+rm
+rmdir
+rmmod
+route
+run-init
+run-parts
+runlevel
+sed
+seedrng
+seq
+setarch
+setconsole
+setfattr
+setkeycodes
+setlogcons
+setpriv
+setserial
+setsid
+sh
+sha1sum
+sha256sum
+sha384sum
+sha3sum
+sha512sum
+shred
+sleep
+sort
+ssl_server
+start-stop-daemon
+strings
+stty
+su
+sulogin
+svc
+svok
+swapoff
+swapon
+switch_root
+sync
+sysctl
+syslogd
+tail
+tar
+tee
+telnet
+test
+tftp
+time
+top
+touch
+tr
+traceroute
+tree
+true
+truncate
+ts
+tsort
+tty
+ubirename
+udhcpc
+uevent
+umount
+uname
+uniq
+unix2dos
+unlink
+unlzma
+unlzop
+unxz
+unzip
+uptime
+usleep
+uudecode
+uuencode
+uuidgen
+vconfig
+vi
+vlock
+vmstat
+w
+watch
+watchdog
+wc
+wget
+which
+who
+whoami
+xargs
+xxd
+xz
+xzcat
+yes
+zcat
+#
+# QEMU: Terminated

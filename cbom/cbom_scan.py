@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cbom_scan.py v0.4 : détecteur crypto statique, ELF-aware, avec niveaux de confiance -> CycloneDX 1.6 CBOM.
+"""cbom_scan.py v0.5 : détecteur crypto statique, ELF-aware, avec niveaux de confiance -> CycloneDX 1.6 CBOM.
 Usage : python cbom/cbom_scan.py <fichier|dossier> -o cbom.json [--min-confidence low|medium|high]
 Règles de confiance :
   high   = source structurée (table de symboles ELF, OID dans un fichier DER, clé PEM)
@@ -63,7 +63,9 @@ OIDS = {
     H("0609608648016503040313"): ("ML-DSA", "87"),
 }
 DER_SUFFIXES = {".der", ".crt", ".cer", ".p7b", ".p12"}
-PEM_PRIV = re.compile(rb"-----BEGIN (RSA |EC |ENCRYPTED |)PRIVATE KEY-----")
+PEM_PRIV = re.compile(
+    rb"-----BEGIN (?:RSA |EC |ENCRYPTED |)PRIVATE KEY-----\s+[A-Za-z0-9+/=:,\- \r\n]{60,}?"
+    rb"-----END (?:RSA |EC |ENCRYPTED |)PRIVATE KEY-----")
 MAX_SIZE = 64 * 1024 * 1024
 
 OPENSSL_QUERIES = {
@@ -302,7 +304,7 @@ def main():
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.4"}]},
+            "tools": {"components": [{"type": "application", "name": "cbom_scan", "version": "0.5"}]},
         },
         "components": comps,
     }

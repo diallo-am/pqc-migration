@@ -38,10 +38,18 @@ def test_no_crypto_gives_nothing(tmp_path):
 
 
 def test_private_key_pem_detected(tmp_path):
-    f = write(tmp_path, "k.pem", b"-----BEGIN RSA PRIVATE KEY-----\nAAAA\n-----END RSA PRIVATE KEY-----\n")
+    body = "A" * 64
+    f = write(tmp_path, "k.pem",
+              ("-----BEGIN RSA PRIVATE KEY-----\n" + body + "\n-----END RSA PRIVATE KEY-----\n").encode())
     _, pems = scan(f)
     assert "private-key" in pems
 
+
+def test_pem_header_literal_in_binary_is_not_a_key(tmp_path):
+    f = write(tmp_path, "dropbear",
+              b"\x7fELF\x00\x00-----BEGIN RSA PRIVATE KEY-----\x00ssh-rsa\x00-----END RSA PRIVATE KEY-----\x00")
+    _, pems = scan(f)
+    assert not pems
 
 def test_mldsa65_oid_detected(tmp_path):
     f = write(tmp_path, "cert.der", b"\x30\x00" + bytes.fromhex("0609608648016503040312"))
