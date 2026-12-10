@@ -1,0 +1,181 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T10:56:49.499112+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cbom_scan",
+          "version": "0.5"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state0/firmware_ota_state0.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state0/firmware_ota_state0.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state0/firmware_ota_state0.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state0/firmware_ota_state0.elf"
+          }
+        ]
+      }
+    }
+  ]
+}

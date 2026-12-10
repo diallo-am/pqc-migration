@@ -1,0 +1,14 @@
+{
+  "fmt": 1,
+  "version": 2,
+  "size": 1051152,
+  "sha256": "46c7ea1363c0eb222e5d96d94aa54e62fc29efc3f57b0e388eaaa500988f770c",
+  "url": "https://ota.diallo-sec.org:8443/firmware_v2.bin",
+  "sigs": [
+    {
+      "alg": "RSA-3072",
+      "kid": "fw_rsa3072",
+      "sig": "YqfiyylGrNoo3Ex2p+PilLKGJExggGxsqq3b6UCgoS5m3gub5JuBiYqKljHqZ7PfbMiMDWkdSqZdcm8ygNsIGVtzFgnHtXTuphkQ+3CP2QqyEbOrB8XEENJQbP6/T9mXfanBIKYzndaCjMEYeRnUpVuxjG0CxwCssuj2QptzdJFTrVVMFFQKMk0ryPqmzJgbk8AIh1QSa8D2EhIz6ddrxAuuIHzuvdod9MXmZ0V/ZNxYAomuXU5wPCPcNgVfOnR9f94/vpvyd2MyZ5C57J2hrYOvl+5V4VyvbDCDqyo+qzssX9EO5eshCxBBWilii1p1Qe8aE6OfTpMtuzguFKiRTs3mwUnb8JOU2xBywz7m/9me3ieOjYQP5ixFRYCGvJN9QZQQDnh/TFv4klQbNaBBhnulLTdYhL9/nbcJxl09JUjR1Y9LCTYdZecvqdPdt/ysJgCG/fDrOFYOXNitaUDMl845IhAYuGhsjBE7ZqmUaZruarFcbmL1GdadBD7yu/qQ"
+    }
+  ]
+}

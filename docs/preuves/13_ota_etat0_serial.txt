@@ -1,0 +1,32 @@
+=== OTA état 0 (RSA-3072) | firmware v1 ===
+[mem:démarrage] heap libre 271920 | min 266136 | plus gros bloc 110580 | pile libre mini 14832 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1796898971
+[manifest] 799 octets reçus
+[metrics] RSA-3072 vérification : 41901 us
+[mem:après-signature] heap libre 216132 | min 162928 | plus gros bloc 110580 | pile libre mini 11152 o
+[ok] signature RSA-3072 valide (version 2)
+[OK] firmware v2 installé (SHA-256 46c7ea1363c0eb222e5d96d94aa54e62fc29efc3f57b0e388eaaa500988f770c). Redémarrage...
+[mem:fin] heap libre 174160 | min 142804 | plus gros bloc 110580 | pile libre mini 11120 o
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA état 0 (RSA-3072) | firmware v2 ===
+[mem:démarrage] heap libre 271920 | min 266136 | plus gros bloc 110580 | pile libre mini 14832 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1796898998
+[manifest] 799 octets reçus
+[metrics] RSA-3072 vérification : 42454 us
+[mem:après-signature] heap libre 216152 | min 162792 | plus gros bloc 110580 | pile libre mini 11152 o
+[ok] signature RSA-3072 valide (version 2)
+[REJET] version 2 <= version minimale 2 : pas de mise à jour (anti-retour)
+[résultat] aucune mise à jour appliquée

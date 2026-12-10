@@ -147,13 +147,15 @@ def _family_from_pkey(name: str):
 
 
 def probe_tls(found: dict, target: str, openssl_bin: str = "openssl",
-              cafile: str = None, groups: str = None) -> dict:
+              cafile: str = None, groups: str = None, cert: str = None, key: str = None) -> dict:
     """Sonde active HOTE:PORT via 'openssl s_client'. Enregistre ce qui est négocié (rôle usage)."""
     cmd = [openssl_bin, "s_client", "-connect", target]
     if cafile:
         cmd += ["-CAfile", cafile]
     if groups:
         cmd += ["-groups", groups]
+    if cert and key:
+        cmd += ["-cert", cert, "-key", key]
     try:
         r = subprocess.run(cmd, input="", capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.TimeoutExpired) as e:
@@ -268,6 +270,8 @@ def main():
     ap.add_argument("--introspect-openssl", action="store_true",
                     help="interroge aussi 'openssl list' (capacités des providers)")
     ap.add_argument("--openssl-bin", default="openssl", help="binaire openssl à interroger")
+    ap.add_argument("--probe-cert")
+    ap.add_argument("--probe-key")
     args = ap.parse_args()
 
     root = Path(args.target) if args.target else None
@@ -280,7 +284,7 @@ def main():
         scan_file(f, found, pems)
 
     for tgt in args.probe:
-        print("sonde TLS :", probe_tls(found, tgt, args.openssl_bin, args.probe_ca, args.probe_groups))
+        print("sonde TLS :", probe_tls(found, tgt, args.openssl_bin, args.probe_ca, args.probe_groups, args.probe_cert, args.probe_key))
     if args.introspect_openssl:
         n = introspect_openssl(found, args.openssl_bin)
         print(f"introspection OpenSSL : {n} familles trouvées")

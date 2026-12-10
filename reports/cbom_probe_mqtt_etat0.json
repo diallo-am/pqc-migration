@@ -1,0 +1,100 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T07:48:27.515974+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cbom_scan",
+          "version": "0.5"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "tls-probe"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "usage"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tls://10.0.0.22:8883"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "tls-probe"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "usage"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tls://10.0.0.22:8883"
+          }
+        ]
+      }
+    }
+  ]
+}
