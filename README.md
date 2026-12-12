@@ -2,7 +2,6 @@
 
 Ce projet propose et valide sur matériel une démarche complète de migration vers la cryptographie post-quantique (PQC) : **inventorier** la cryptographie avec un outil développé pour l'occasion (CBOM), **prioriser** la migration avec l'inégalité de Mosca, puis **migrer** une chaîne de mise à jour OTA par états successifs (RSA-3072, hybride RSA-3072 + ML-DSA-65, ML-DSA-65 seul), avec des essais sur un ESP32 réel.
 
-Vidéo de présentation (5 min) : [lien à ajouter]
 
 ## Sommaire
 
