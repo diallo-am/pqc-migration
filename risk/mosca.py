@@ -54,7 +54,7 @@ def main():
             notes.append("exposé à la collecte (harvest now, decrypt later)")
         if missing:
             notes.append("non détecté dans le CBOM : " + ", ".join(missing))
-        rows.append((tier or "hors périmètre (aucune primitive vulnérable)", gap, a, vuln, notes))
+        rows.append((tier or "migré : aucune primitive vulnérable", gap, a, vuln, notes))
 
     order = {t: i for i, t in enumerate(reversed(TIERS))}
     rows.sort(key=lambda r: (order.get(r[0], 9), -r[1]))

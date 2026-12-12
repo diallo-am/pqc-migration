@@ -1,0 +1,10 @@
+Signature Verified Successfully
+ML-DSA-44 : signature 2420 octets, clé publique DER 1334 octets
+Signature Verified Successfully
+ML-DSA-65 : signature 3309 octets, clé publique DER 1974 octets
+Signature Verified Successfully
+ML-DSA-87 : signature 4627 octets, clé publique DER 2614 octets
+Signature Verified Successfully
+ED25519 : signature 64 octets, clé publique DER 44 octets
+Verified OK
+RSA-3072 : signature 384 octets, clé publique DER 422 octets

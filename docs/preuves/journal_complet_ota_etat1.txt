@@ -1,0 +1,223 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA état 0 (RSA-3072) | firmware v1 ===
+[mem:démarrage] heap libre 271920 | min 266136 | plus gros bloc 110580 | pile libre mini 14832 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032423
+[manifest] 796 octets reçus
+[metrics] RSA-3072 vérification : 41908 us
+[mem:après-signature] heap libre 216180 | min 162384 | plus gros bloc 110580 | pile libre mini 11152 o
+[ok] signature RSA-3072 valide (version 1)
+[REJET] version 1 <= version minimale 1 : pas de mise à jour (anti-retour)
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+����������������������������������������������������������������rmware v1 ===
+[mem:démarrage] heap libre 271920 | min 266136 | plus gros bloc 110580 | pile libre mini 14832 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032488
+[manifest] 5294 octets reçus
+[metrics] RSA-3072 vérification : 41893 us
+[mem:après-signature] heap libre 206752 | min 157636 | plus gros bloc 110580 | pile libre mini 11152 o
+[ok] signature RSA-3072 valide (version 2)
+[OK] firmware v2 installé (SHA-256 1d9a8133cd9994965c41cc5354b63a6518cca5b5c5ce6ecbd2bc9b95aa4716bf). Redémarrage...
+[mem:fin] heap libre 164820 | min 138608 | plus gros bloc 110580 | pile libre mini 11120 o
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 1 (hybride RSA-3072 + ML-DSA-65) | firmware v2 ===
+[mem:démarrage] heap libre 254512 | min 249144 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032522
+[manifest] 5294 octets reçus
+[metrics] RSA-3072 vérification : 42463 us (valide)
+[metrics] ML-DSA-65 vérification : 23057 us (valide)
+[mem:après-signatures] heap libre 189584 | min 140264 | plus gros bloc 110580 | pile libre mini 18048 o
+[ok] politique 1 (hybride RSA-3072 + ML-DSA-65) satisfaite, version 2
+[REJET] version 2 <= version minimale 2 : pas de mise à jour (anti-retour)
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 1 (hybride RSA-3072 + ML-DSA-65) | firmware v2 ===
+[mem:démarrage] heap libre 254512 | min 249144 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032580
+[manifest] 5294 octets reçus
+[rsa] signature invalide : -0x4380
+[mldsa] signature invalide : rc=-6
+[metrics] RSA-3072 vérification : 42722 us (invalide ou absente)
+[metrics] ML-DSA-65 vérification : 23068 us (invalide ou absente)
+[mem:après-signatures] heap libre 189576 | min 140440 | plus gros bloc 110580 | pile libre mini 18048 o
+[REJET] manifeste non conforme à la politique 1 (hybride RSA-3072 + ML-DSA-65)
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 1 (hybride RSA-3072 + ML-DSA-65) | firmware v2 ===
+[mem:démarrage] heap libre 254512 | min 249144 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032649
+[manifest] 5298 octets reçus
+[metrics] RSA-3072 vérification : 42469 us (valide)
+[metrics] ML-DSA-65 vérification : 23052 us (valide)
+[mem:après-signatures] heap libre 189580 | min 140484 | plus gros bloc 110580 | pile libre mini 18048 o
+[ok] politique 1 (hybride RSA-3072 + ML-DSA-65) satisfaite, version 3
+[REJET] firmware : reçu 1061504/1061504 octets, SHA-256 NON conforme au manifeste
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 1 (hybride RSA-3072 + ML-DSA-65) | firmware v2 ===
+[mem:démarrage] heap libre 254512 | min 249144 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032758
+[manifest] 5294 octets reçus
+[metrics] RSA-3072 vérification : 42473 us (valide)
+[metrics] ML-DSA-65 vérification : 23062 us (valide)
+[mem:après-signatures] heap libre 189580 | min 140292 | plus gros bloc 110580 | pile libre mini 18048 o
+[ok] politique 1 (hybride RSA-3072 + ML-DSA-65) satisfaite, version 3
+[OK] firmware v3 installé (SHA-256 028ec8444c82feceb3ec8e749692fa367700c67b5e95476e64f4b9fe4de7c1ba). Redémarrage...
+[mem:fin] heap libre 147572 | min 119428 | plus gros bloc 94196 | pile libre mini 18048 o
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 2 (ML-DSA-65 seul) | firmware v3 ===
+[mem:démarrage] heap libre 254512 | min 249236 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032792
+����������������������������������������������������������������[metrics] ML-DSA-65 vérification : 23070 us (valide)
+[mem:après-signatures] heap libre 189588 | min 140212 | plus gros bloc 110580 | pile libre mini 18064 o
+[ok] politique 2 (ML-DSA-65 seul) satisfaite, version 3
+[REJET] version 3 <= version minimale 3 : pas de mise à jour (anti-retour)
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 2 (ML-DSA-65 seul) | firmware v3 ===
+[mem:démarrage] heap libre 254512 | min 249236 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032873
+[manifest] 800 octets reçus
+[metrics] ML-DSA-65 vérification : 0 us (invalide ou absente)
+[mem:après-signatures] heap libre 198580 | min 145864 | plus gros bloc 110580 | pile libre mini 27520 o
+[REJET] manifeste non conforme à la politique 2 (ML-DSA-65 seul)
+[résultat] aucune mise à jour appliquée
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 2 (ML-DSA-65 seul) | firmware v3 ===
+[mem:démarrage] heap libre 254512 | min 249236 | plus gros bloc 110580 | pile libre mini 31216 o
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032939
+[manifest] 4701 octets reçus
+[metrics] ML-DSA-65 vérification : 23075 us (valide)
+[mem:après-signatures] heap libre 190756 | min 140160 | plus gros bloc 110580 | pile libre mini 18064 o
+[ok] politique 2 (ML-DSA-65 seul) satisfaite, version 4
+[OK] firmware v4 installé (SHA-256 c44718255031c57ed5bde0fe20a42bc1d011812f4ffed5c8f2a1cf331d0edc84). Redémarrage...
+[mem:fin] heap libre 148812 | min 121928 | plus gros bloc 94196 | pile libre mini 18064 o
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15620
+ho 0 tail 12 room 4
+load:0x40080400,len:3164
+entry 0x4008059c
+
+=== OTA politique 2 (ML-DSA-65 seul) | firmware v4 ===
+[mem:démarrage] heap libre 254512 | min 249236 | plus gros bloc 110580 | pile libre mini 31216 o
+E (10739) wifi:CCMP replay detected: A1=xx:xx:xx:xx:xx:xx A2=xx:xx:xx:xx:xx:xx PN=5, RSC=6 seq=48
+[wifi] connecté, IP 192.168.1.106
+[time] epoch 1797032978
+[manifest] 4701 octets reçus
+[metrics] ML-DSA-65 vérification : 23075 us (valide)
+[mem:après-signatures] heap libre 190904 | min 144868 | plus gros bloc 110580 | pile libre mini 18064 o
+[ok] politique 2 (ML-DSA-65 seul) satisfaite, version 4
+[REJET] version 4 <= version minimale 4 : pas de mise à jour (anti-retour)
+[résultat] aucune mise à jour appliquée

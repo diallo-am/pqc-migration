@@ -1,0 +1,10 @@
+#ifndef MLDSA_CONFIG_ESP32_H
+#define MLDSA_CONFIG_ESP32_H
+/* ML-DSA-65, verification seule, C portable, RAM reduite */
+#define MLD_CONFIG_PARAMETER_SET 65
+#define MLD_CONFIG_NAMESPACE_PREFIX mldsa
+#define MLD_CONFIG_REDUCE_RAM
+#define MLD_CONFIG_NO_KEYPAIR_API
+#define MLD_CONFIG_NO_SIGN_API
+#define MLD_CONFIG_NO_RANDOMIZED_API
+#endif

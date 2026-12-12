@@ -1,0 +1,244 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-12T03:16:50.571829+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cbom_scan",
+          "version": "0.6"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state1/fw_state1_v2.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:functions-source",
+          "value": "symboles ELF"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state1/fw_state1_v2.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "parameterSetIdentifier": "65",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "scanner:functions-source",
+          "value": "symboles ELF"
+        },
+        {
+          "name": "scanner:parameter-source",
+          "value": "chaînes du binaire (indicatif, non structuré)"
+        },
+        {
+          "name": "pqc:standard",
+          "value": "FIPS 204"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state1/fw_state1_v2.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:functions-source",
+          "value": "symboles ELF"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state1/fw_state1_v2.elf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:quantum-vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "scanner:methods",
+          "value": "elf-symbole-défini,symbole/chaîne"
+        },
+        {
+          "name": "scanner:confidence",
+          "value": "high"
+        },
+        {
+          "name": "scanner:role",
+          "value": "capability"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "esp32/ota_state1/fw_state1_v2.elf"
+          }
+        ]
+      }
+    }
+  ]
+}

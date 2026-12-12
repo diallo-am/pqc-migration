@@ -2,12 +2,11 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-# images et artefacts de build volumineux
 buildroot/
+mldsa-native/
 *.img
 *.elf
 *.bin
-# secrets
 *.pem
 *.key
 .env

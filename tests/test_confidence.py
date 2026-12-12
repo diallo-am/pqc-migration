@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cbom"))
 from cbom_scan import scan_file, LOW, MED, HIGH  # noqa: E402
-from cbom_scan import introspect_openssl, probe_tls
+from cbom_scan import introspect_openssl, probe_tls, consolidate, component
 needs_gcc = pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc absent")
 
 
@@ -127,3 +127,10 @@ def test_tls_probe_failure_records_nothing(tmp_path):
     info = probe_tls(found, "127.0.0.1:1", str(fake))
     assert not info["ok"] and not found
 
+def test_param_from_strings_is_flagged_indicative(tmp_path):
+    f = write(tmp_path, "fw.bin", b"\x00\x00ML-DSA-65 verification\x00\x00")
+    found, _ = scan(f)
+    consolidate(found, {})
+    comp = component(("ML-DSA", "65"), found[("ML-DSA", "65")])
+    props = {p["name"]: p["value"] for p in comp["properties"]}
+    assert props["scanner:parameter-source"].startswith("chaînes du binaire")

@@ -1,0 +1,1 @@
+1 fichiers analysés, 5 actifs crypto -> reports/cbom_esp32_etat1.json

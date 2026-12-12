@@ -1,0 +1,8 @@
+=== Identification ESP32 ===
+Puce        : ESP32-D0WD-V3 rev 301, 2 coeur(s), 240 MHz
+Flash       : 4194304 octets, 80 MHz
+Heap libre  : 334232 octets (plus gros bloc : 110580)
+SDK         : v5.5.4
+Core Arduino: 3.3.8
+Partition active        : app0 (1310720 octets)
+Prochaine partition OTA : app1 (1310720 octets)
