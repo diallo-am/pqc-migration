@@ -1,6 +1,6 @@
 # pqc-migration : migration vers la cryptographie post-quantique pour systèmes embarqués IT-OT
 
-Projet réalisé du 7 au 12 décembre 2026 à l'ENSA Tétouan (Cybersécurité et Systèmes Embarqués). Il propose et valide sur matériel une démarche complète de migration vers la cryptographie post-quantique (PQC) : **inventorier** la cryptographie avec un outil développé pour l'occasion (CBOM), **prioriser** la migration avec l'inégalité de Mosca, puis **migrer** une chaîne de mise à jour OTA par états successifs (RSA-3072, hybride RSA-3072 + ML-DSA-65, ML-DSA-65 seul), avec des essais sur un ESP32 réel.
+Ce projet propose et valide sur matériel une démarche complète de migration vers la cryptographie post-quantique (PQC) : **inventorier** la cryptographie avec un outil développé pour l'occasion (CBOM), **prioriser** la migration avec l'inégalité de Mosca, puis **migrer** une chaîne de mise à jour OTA par états successifs (RSA-3072, hybride RSA-3072 + ML-DSA-65, ML-DSA-65 seul), avec des essais sur un ESP32 réel.
 
 Vidéo de présentation (5 min) : [lien à ajouter]
 
@@ -57,7 +57,7 @@ Vidéo de présentation (5 min) : [lien à ajouter]
   <br><em>Image Linux Buildroot ARM64 (noyau 6.18.7) en fonctionnement sous QEMU.</em>
 </p>
 
-Choix de cadrage : pas de carte Linux physique. Les mesures de temps réel sur Linux (PREEMPT_RT, gigue) n'ont pas été réalisées et QEMU ne valide que le fonctionnement, jamais les performances. Le volet temps réel repose sur des mesures reproductibles de l'ESP32 (durées de vérification, pile, heap).
+Choix de cadrage : pas de carte Linux physique. Les mesures de temps réel sur Linux (PREEMPT_RT, gigue) n'ont pas été réalisées et QEMU ne valide que le fonctionnement, pas les performances. Le volet temps réel repose sur des mesures reproductibles de l'ESP32 (durées de vérification, pile, heap).
 
 ## Volet 1 : inventaire cryptographique (CBOM)
 
@@ -246,7 +246,7 @@ Chaque chiffre renvoie à un fichier de `docs/preuves` (usage TLS et refus du gr
 
 ## Licence
 
-À définir (fichier `LICENSE`). La bibliothèque `mldsa-native` est utilisée sous sa propre licence (voir son fichier `LICENSE`, commit 3442ec86).
+ La bibliothèque `mldsa-native` est utilisée sous sa propre licence (voir son fichier `LICENSE`, commit 3442ec86).
 
 ## Auteur
 

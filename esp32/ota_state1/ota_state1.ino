@@ -46,7 +46,7 @@ static void to_hex(const uint8_t *in, size_t n, char *out) {
   out[2 * n] = 0;
 }
 
-static bool sync_time() {   // indispensable : sans heure valide, la validité du certificat échoue
+static bool sync_time() {   
   configTime(0, 0, "pool.ntp.org", "time.google.com");
   for (int i = 0; i < 40; i++) {
     if (time(nullptr) > 1700000000) { Serial.printf("[time] epoch %ld\n", (long)time(nullptr)); return true; }

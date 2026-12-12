@@ -15,7 +15,7 @@
 #include "secrets.h"   // WIFI_SSID, WIFI_PASS, OTA_HOST, OTA_PORT
 #include "certs.h"     // CA_CERT, FW_RSA_PUB
 
-#define FW_VERSION 1               // à passer à 2 pour fabriquer le firmware de mise à jour
+#define FW_VERSION 1               // à passer à 2 pour le firmware de mise à jour
 #define RESET_ROLLBACK_COUNTER 0   // 1 : remet à zéro le compteur anti-retour (tests uniquement)
 
 SET_LOOP_TASK_STACK_SIZE(16 * 1024);
@@ -32,7 +32,7 @@ static void to_hex(const uint8_t *in, size_t n, char *out) {
   out[2 * n] = 0;
 }
 
-static bool sync_time() {   // indispensable : sans heure valide, la validité du certificat échoue
+static bool sync_time() {   
   configTime(0, 0, "pool.ntp.org", "time.google.com");
   for (int i = 0; i < 40; i++) {
     if (time(nullptr) > 1700000000) { Serial.printf("[time] epoch %ld\n", (long)time(nullptr)); return true; }
@@ -97,7 +97,7 @@ static bool do_ota() {
   String url = doc["url"] | "";
   if (version <= 0 || size == 0 || strlen(sha_hex) != 64) { Serial.println("[REJET] manifeste : champs invalides"); return false; }
 
-  // 1) signature RSA-3072 sur "pqc-ota-v1|version|taille|sha256" (les champs sont donc authentifiés)
+  // 1) signature RSA-3072 sur "pqc-ota-v1|version|taille|sha256" 
   char tbs[160];
   int tbs_len = snprintf(tbs, sizeof(tbs), "pqc-ota-v1|%d|%u|%s", version, (unsigned)size, sha_hex);
   bool rsa_ok = false;
