@@ -1,0 +1,14 @@
+{
+  "fmt": 1,
+  "version": 1,
+  "size": 100000,
+  "sha256": "97944792fac74f418cb61a91fd7cdb03b51e1d02218dfb8a66eadd3e602c89a7",
+  "url": "https://example/fw.bin",
+  "sigs": [
+    {
+      "alg": "RSA-3072",
+      "kid": "fw_rsa3072",
+      "sig": "G4T1HnUtcxFEE6tzk9/FQCsOtQQ7G1ChnsgGRV1S7yQupwNuwC9Wf1vXFTNjLDhNeriCS1jmrM5a9LjcRqp89yuZeh7vbfWZ24d6dtw9I0LmjLzLMujI5SmOjrllcibQRisnFj4+1MIRUa95FkZX3NMheelg/+3rO0URO2gs1L5cDjhRIkR0p3efeaswVPikHzsdEX/4KB6UcuVEi5ZF9baJYzPHOfoqeLQy/DR2TS+eqLD4lQ9f+iNINPHRewIb9vW696TiIeWDMWxPhk67QOfaTzr/YxlSFgNP5hyiVfYwPdDNUSP/itxyOlxaKeZOgCWtvXrB56hBmK35ugVwIeqk/CbLP45m1NJ93MdR2aj2JfWnzOy8MAEhNgqFX4BuD1jVqws35CdXzq2CPin7fYIG7xFypG7vPEFguPMj/DeEA8AtRIegBROXGf1Xd1j4b81XHtcovkZazhb1YIZuhbSeTZ5To5cLZPMmMfAMnCk7dtjydnBGVeD0dlXmY/H+"
+    }
+  ]
+}

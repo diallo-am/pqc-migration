@@ -1,0 +1,14 @@
+{
+  "fmt": 1,
+  "version": 4,
+  "size": 1061504,
+  "sha256": "c44718255031c57ed5bde0fe20a42bc1d011812f4ffed5c8f2a1cf331d0edc84",
+  "url": "https://ota.diallo-sec.org:8443/fw_state2_v4.bin",
+  "sigs": [
+    {
+      "alg": "RSA-3072",
+      "kid": "fw_rsa3072",
+      "sig": "DR/R4PkcNzal7VR36G5XvfXVSSMp0iZmD9vleHXIahDvZEHyebkY9y2AFpsFXYhhuw0BZkTgQvG6hcHQmsc4M/Qr3EzaDu7a2KlzgjHlNgABr0NRFvXT/nXTAgtK6dK2RMNFLOdCuI78nBngO/+YUIhYSYhN/XYRF6PJWMTbkuLfpU0eUSMXj0+3ckKAYJ07wOYVXamH5ARMxMc4KpfcSBoDbVOjD8YJKLJA81nHWuwsip8cJpbTSq9RH/U+wM8yb6GlYwZM0v969zPSLC9mS9/gTh373LzOxDdInY7V5t6juaNKuuY1A9G5oYsMzuvuJo4MNbsKdTJirwVSXwXYZZKGVR8Ft1ewbvFtiRSCfrnGYI3Atsqr85Eg0FzJYUSDqBuX6gfPyKUyEzCj8fExfsy1o9NnfnNNrs9Q6tNrmolexhpx4sRMYU+Z8kEQfMwu3+DL/LwVkB2lvrTfiic7Iurbw0ht/PwvwNCerCcbtSargxogCuy8e8FR5lpOse46"
+    }
+  ]
+}
